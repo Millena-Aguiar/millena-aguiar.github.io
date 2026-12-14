@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospecção de cliente – Millena Aguiar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef7f2;--card:#fff;--ink:#1c1917;--mute:#6b625a;--line:#ddd5cb;--acc:#2f9461;--acc2:#247a4f;--err:#b42318;--ok:#1f7a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+header{background:var(--acc);color:#fff;padding:36px 20px 76px;text-align:center}
+.mono{width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;margin:0 auto 10px;font:600 22px/1 Inter,sans-serif;letter-spacing:1px}
+.por{font-size:14px;opacity:.9;margin-bottom:6px}
+h1{font:600 32px/1.1 Inter,system-ui,sans-serif;margin:0 0 20px}
+.intro{max-width:460px;margin:0 auto;text-align:left;background:rgba(255,255,255,.12);border-radius:14px;padding:18px 20px}
+.intro p{margin:0 0 12px;font-size:15.5px;line-height:1.55}
+.intro p:last-child{margin:0}
+.intro .destaque{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+main{flex:1;padding:0 16px 40px}
+.card{background:var(--card);max-width:460px;margin:-48px auto 0;border-radius:18px;padding:26px 22px;box-shadow:0 10px 30px rgba(40,20,30,.12)}
+label{display:block;font-weight:500;font-size:14px;margin:0 0 6px}
+label small{color:var(--mute);font-weight:400}
+.f{margin-bottom:18px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;min-height:48px}
+input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,148,97,.18)}
+input.bad{border-color:var(--err)}
+.msg{color:var(--err);font-size:13px;margin-top:5px;min-height:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:6px 0 20px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+button{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
+button:hover{background:var(--acc2)}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.erro{background:#fdecea;color:var(--err);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none}
+.done{text-align:center;padding:16px 0}
+.done .ic{width:64px;height:64px;border-radius:50%;background:#e7f4ec;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:34px}
+.done h2{font:600 26px/1.1 Spectral,serif;margin:0 0 8px}
+.done p{color:var(--mute);margin:0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 24px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mono">MA</div>
+  <div class="por">Millena Aguiar</div>
+  <h1>Prospecção de cliente</h1>
+  <div class="intro">
+    <p><strong>Seja muito bem-vindo(a)!</strong></p>
+    <p>É um prazer ter você por aqui!</p>
+    <p>Este formulário foi desenvolvido para conhecermos melhor sua empresa, entender suas necessidades e identificar oportunidades de parceria.</p>
+    <p>Nosso objetivo é oferecer soluções em ensaios, testes e serviços laboratoriais, contribuindo para a qualidade, segurança e conformidade dos seus produtos.</p>
+    <p>Preencha as informações a seguir e nossa equipe comercial entrará em contato para apresentar nossas soluções e entender como podemos ajudar seu negócio.</p>
+    <p class="destaque">Conte conosco! Será um prazer fazer parte da sua jornada.</p>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <form id="form" novalidate>
+      <div class="erro" id="erro"></div>
+
+      <div class="f">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" autocomplete="name" maxlength="120" required>
+        <div class="msg" id="m-nome"></div>
+      </div>
+
+      <div class="f">
+        <label for="empresa">Empresa</label>
+        <input type="text" id="empresa" autocomplete="organization" maxlength="120" required>
+        <div class="msg" id="m-empresa"></div>
+      </div>
+
+      <div class="f">
+        <label for="whats">Telefone WhatsApp</label>
+        <input type="tel" id="whats" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="16" required>
+        <div class="msg" id="m-whats"></div>
+      </div>
+
+      <div class="f">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" autocomplete="email" inputmode="email" maxlength="160" placeholder="voce@email.com" required>
+        <div class="msg" id="m-email"></div>
+      </div>
+
+      <label class="chk">
+        <input type="checkbox" id="lgpd">
+        <span>Autorizo o contato por WhatsApp e e-mail e o uso destes dados somente para esse fim.</span>
+      </label>
+      <div class="msg" id="m-lgpd" style="margin:-14px 0 16px"></div>
+
+      <button type="submit" id="btn">Enviar cadastro</button>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <div class="ic">✓</div>
+      <h2>Cadastro enviado!</h2>
+      <p>Obrigada, <span id="pnome"></span>. Em breve nossa equipe comercial entrará em contato com você.</p>
+    </div>
+  </div>
+</main>
+
+<footer>Seus dados ficam protegidos e não são compartilhados.</footer>
+
+<script>
+{
+  const URL_API = "https://dtddjmmgkrevyomsopwg.supabase.co/rest/v1/cad_clientes";
+  const CHAVE = "sb_publishable_6A5N4wTAxmFKj5aHAIVRQA_J9C6Yar2";
+  // E-mail que recebe cada novo cadastro (via FormSubmit)
+  const EMAIL_DESTINO = "millena.aguiar@bureauveritas.com";
+
+  const avisaEmail = d => {
+    if (!EMAIL_DESTINO || EMAIL_DESTINO.indexOf("@") < 0) return Promise.resolve();
+    return fetch("https://formsubmit.co/ajax/" + EMAIL_DESTINO, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: "Novo cadastro – " + d.nome + " (" + d.empresa + ")",
+        _template: "table",
+        _captcha: "false",
+        Nome: d.nome,
+        Empresa: d.empresa,
+        WhatsApp: d.whatsapp.replace(/^(\d{2})(\d+)(\d{4})$/, "($1) $2-$3"),
+        "E-mail": d.email,
+        Origem: d.origem,
+        "Enviado em": new Date().toLocaleString("pt-BR")
+      })
+    }).catch(() => {}); // se o e-mail falhar, o cadastro já está salvo no Supabase
+  };
+
+  const $ = id => document.getElementById(id);
+  const so = v => v.replace(/\D/g, "");
+
+  // máscara do WhatsApp: (11) 91234-5678
+  $("whats").addEventListener("input", e => {
+    const d = so(e.target.value).slice(0, 11);
+    let v = d;
+    if (d.length > 2) v = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 7) v = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
+    e.target.value = v;
+  });
+
+  const marca = (id, msg) => {
+    $("m-" + id).textContent = msg || "";
+    const inp = id === "lgpd" ? null : $(id);
+    if (inp) inp.classList.toggle("bad", !!msg);
+    return !msg;
+  };
+
+  // origem opcional: ?origem=evento no link do QR Code
+  const origem = (new URLSearchParams(location.search).get("origem") || "qrcode").slice(0, 40);
+
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("erro").style.display = "none";
+
+    const nome = $("nome").value.trim().replace(/\s+/g, " ");
+    const empresa = $("empresa").value.trim().replace(/\s+/g, " ");
+    const whats = so($("whats").value);
+    const email = $("email").value.trim().toLowerCase();
+    const lgpd = $("lgpd").checked;
+
+    let ok = true;
+    ok = marca("nome", nome.length < 2 ? "Informe seu nome." : "") && ok;
+    ok = marca("empresa", empresa.length < 2 ? "Informe o nome da empresa." : "") && ok;
+    ok = marca("whats", !/^\d{10,11}$/.test(whats) ? "Informe DDD + número. Ex.: (11) 91234-5678" : "") && ok;
+    ok = marca("email", !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "Informe um e-mail válido." : "") && ok;
+    ok = marca("lgpd", !lgpd ? "Marque a autorização para continuar." : "") && ok;
+    if (!ok) return;
+
+    const btn = $("btn");
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
+    try {
+      const r = await fetch(URL_API, {
+        method: "POST",
+        headers: {
+          "apikey": CHAVE,
+          "Authorization": "Bearer " + CHAVE,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ nome, empresa, whatsapp: whats, email, autoriza_contato: true, origem })
+      });
+      if (!r.ok) throw new Error(r.status);
+      await avisaEmail({ nome, empresa, whatsapp: whats, email, origem });
+      $("pnome").textContent = nome.split(" ")[0];
+      $("form").hidden = true;
+      $("done").hidden = false;
+    } catch (err) {
+      $("erro").textContent = "Não foi possível enviar agora. Verifique sua internet e tente de novo.";
+      $("erro").style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Enviar cadastro";
+    }
+  });
+}
+</script>
+</body>
+</html>
